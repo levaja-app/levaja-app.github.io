@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar o Leva Já</title>
+<meta name="description" content="Leva Já: mototáxi e entregas em Santa Cruz-RN. Baixe na Play Store.">
+<style>
+  :root{--bg:#0D0F14;--card:#161B26;--borda:#283247;--texto:#fff;--muted:#AAB6CD;--azul:#0057FF;--verde:#34BE6E}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--texto);
+    font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    display:flex;align-items:center;justify-content:center;padding:24px}
+  main{width:100%;max-width:420px;text-align:center}
+  .marca{font-weight:700;letter-spacing:.5px;font-size:15px;color:var(--muted);margin-bottom:22px}
+  .marca b{color:var(--texto)}
+  h1{font-size:30px;line-height:1.15;margin:0 0 10px}
+  p{color:var(--muted);font-size:16px;line-height:1.5;margin:0 0 24px}
+  .botao{display:block;width:100%;background:var(--azul);color:#fff;text-decoration:none;
+    font-weight:700;font-size:19px;padding:18px 16px;border-radius:14px;border:0;cursor:pointer}
+  .botao:active{opacity:.85}
+  .copiar{margin-top:12px;background:transparent;border:1px solid var(--borda);color:var(--texto);
+    font-size:15px;font-weight:600;padding:14px 16px;border-radius:14px;width:100%;cursor:pointer}
+  .zap{display:block;margin-top:12px;background:var(--verde);color:#04250f;text-decoration:none;
+    font-weight:700;font-size:17px;padding:16px;border-radius:14px}
+  .aviso{display:none;margin-top:22px;text-align:left;background:var(--card);border:1px solid var(--borda);
+    border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.55}
+  .aviso.on{display:block}
+  .aviso b{color:var(--verde)}
+  .aviso ol{margin:10px 0 0;padding-left:20px}
+  .ios{display:none;margin-top:22px;color:var(--muted);font-size:15px}
+  .ios.on{display:block}
+  small{display:block;margin-top:26px;color:#6f7b92;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <div class="marca"><b>LEVA JÁ</b> · Santa Cruz-RN</div>
+  <h1>Baixe o Leva Já</h1>
+  <p>Mototáxi e entregas feitos aqui na nossa cidade. Motoboy? É só baixar e chamar a gente no WhatsApp.</p>
+
+  <a id="baixar" class="botao" href="https://play.google.com/store/apps/details?id=com.levaja.app">
+    Baixar na Play Store
+  </a>
+  <button id="copiar" class="copiar" type="button">Copiar o link</button>
+
+  <a class="zap" href="https://wa.me/5549998307871">Falar com a gente no WhatsApp</a>
+
+  <!-- Aparece quando a pessoa está dentro do Instagram/Facebook, onde a Play
+       Store às vezes não abre. -->
+  <div id="aviso" class="aviso">
+    <b>Não abriu?</b> Estamos dentro de outro aplicativo, e ele às vezes bloqueia a loja. Faça assim:
+    <ol>
+      <li>Toque nos <b>3 pontinhos (⋮)</b> no canto de cima</li>
+      <li>Escolha <b>“Abrir no navegador”</b> (ou “Abrir no Chrome”)</li>
+      <li>Toque de novo em <b>Baixar na Play Store</b></li>
+    </ol>
+    Ou toque em <b>“Copiar o link”</b> e cole no Chrome.
+  </div>
+
+  <div id="ios" class="ios">O Leva Já é para celulares <b>Android</b> por enquanto.</div>
+
+  <small>O Leva Já já está funcionando em Santa Cruz, das 7h às 22h.</small>
+</main>
+
+<script>
+(function(){
+  var PACOTE='com.levaja.app';
+  var WEB='https://play.google.com/store/apps/details?id='+PACOTE;
+  var ua=navigator.userAgent||'';
+  var android=/Android/i.test(ua);
+  var ios=/iPhone|iPad|iPod/i.test(ua);
+  var dentroDoApp=/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(ua);
+
+  var btn=document.getElementById('baixar');
+  var aviso=document.getElementById('aviso');
+
+  // Android: tenta abrir direto o app da Play Store (intent). Se não der, cai no
+  // endereço normal da loja (browser_fallback_url).
+  if(android){
+    btn.href='intent://details?id='+PACOTE+
+      '#Intent;scheme=market;package=com.android.vending;'+
+      'S.browser_fallback_url='+encodeURIComponent(WEB)+';end';
+  }
+  if(ios){ document.getElementById('ios').className='ios on'; }
+
+  // Dentro do Instagram/Facebook já mostra o passo a passo logo de cara;
+  // nos outros casos só se o toque não levar a lugar nenhum.
+  if(dentroDoApp){ aviso.className='aviso on'; }
+  btn.addEventListener('click',function(){
+    setTimeout(function(){ if(!document.hidden){ aviso.className='aviso on'; } },1800);
+  });
+
+  document.getElementById('copiar').addEventListener('click',function(){
+    var b=this, ok=function(){ b.textContent='Link copiado ✔'; setTimeout(function(){b.textContent='Copiar o link';},2500); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(WEB).then(ok,function(){ window.prompt('Copie o link:',WEB); });
+    }else{ window.prompt('Copie o link:',WEB); }
+  });
+})();
+</script>
+</body>
+</html>
